@@ -2,7 +2,9 @@
 
 Dealer OS for used-car dealerships: inventory, leads, staff, and one AI assist — plus a thin admin panel to onboard dealers. Full architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-## What's built
+## Implemented source components
+
+Stage 1 is a development implementation, not a verified production deployment. The customer preview is a mock, and connected workflows require Supabase configuration and runtime verification.
 
 - **Dealer web** (`:3000`) — inventory CRUD + photos, drag-and-drop lead board, staff invites/roster + salesperson metrics, home “today” view, notifications, AI assist (Groq)
 - **Admin panel** (`:3001`) — overview stats, create dealer + invite owner, dealer detail; middleware requires `admin_users` row
@@ -82,4 +84,4 @@ Or seed manually — see commented sample SQL in [`supabase/seed.sql`](supabase/
 ## Deploy
 
 - **Apps**: Vercel — two projects rooted at `apps/dealer-web` and `apps/admin-panel`. Set `NEXT_PUBLIC_SUPABASE_*` from your hosted project.
-- **Backend**: `supabase link`, then push to `main` (CI deploys migrations + functions). Repo secrets: `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF`, `GROQ_API_KEY`.
+- **Backend**: `supabase link`, then configure the included deployment workflow and push to `main` (deployment depends on valid credentials and workflow execution). Repo secrets: `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF`, `GROQ_API_KEY`.
