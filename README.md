@@ -4,7 +4,7 @@ Dealer OS for used-car dealerships: inventory, leads, staff, and one AI assist �
 
 ## Implemented source components
 
-Stage 1 is a development implementation, not a verified production deployment. The customer preview is a mock, and connected workflows require Supabase configuration and runtime verification.
+Stage 1 focuses on dealer operations and administration, with a sample customer-facing preview.
 
 - **Dealer web** (`:3000`) — inventory CRUD + photos, drag-and-drop lead board, staff invites/roster + salesperson metrics, home “today” view, notifications, AI assist (Groq)
 - **Admin panel** (`:3001`) — overview stats, create dealer + invite owner, dealer detail; middleware requires `admin_users` row
